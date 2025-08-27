@@ -1,0 +1,19 @@
+pandas_write_excel result: c:\DESenvolvimento\N8N - Desafio 4\Desafio 4 - Dados\xlsx\TEST_OUTPUT_PANDAS.xlsx
+pandas_write_excel labels:
+ - Total_Custo label: OK
+ - Total_Custo_Empresa label: OK
+ - Total_Custo_Funcionario label: OK
+pandas_write_excel totals:
+ - TOTAL_Prestador total: OK
+ - Custo empresa total: OK
+ - Desconto profissional total: OK
+write_excel_table result: c:\DESenvolvimento\N8N - Desafio 4\Desafio 4 - Dados\xlsx\TEST_OUTPUT_TABLE.xlsx
+write_excel_table labels:
+ - Total_Custo label (table): OK
+ - Total_Custo_Empresa label (table): OK
+ - Total_Custo_Funcionario label (table): OK
+write_excel_table totals:
+ - TOTAL_Prestador total (table): OK
+ - Custo empresa total (table): OK
+ - Desconto profissional total (table): OK
+OVERALL: PASS

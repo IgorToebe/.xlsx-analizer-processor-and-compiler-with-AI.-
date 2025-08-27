@@ -1,0 +1,22 @@
+decidi, vou usar um código python com langchain, o agente completo vai ser uma única aplicação em python. já tenho o código que gera a base consolidada, agora vou focar em criar o codigo com langchain que usa uma llm gemini, A llm deve ler o arquivo BaseConsolidada.xlsx e realizar os cálculos necessários, primeiro para os dados número de dias úteis trabalhados e em seguida o de valor_de_compra_vr, que multiplica o valor_diario_br pelo dias_uteis_trabalhados.
+
+Após o cálculo a LLM deverá gerar uma nova tabela VR_MENSAL_05.2025_FINAL.xlsx que segue exatamente o layout e informações que estão na planilha VR MENSAL 05.2025.xlsx
+
+Importante, a tarefa devera ser feita exclusivamente pela LLM que seguira um prompt fixo no código.
+
+As regras de cálculo são:
+
+1- A LLM deverá verificar se o funcionário está trabalhando, se sim, considerar a data de admissão para inicio da contagem dos dias trabalhados.
+
+2- Quantidade de dias úteis por colaborador (considerando os dias úteis de cada sindicato, afastamentos e data de desligamento).
+
+3- DESLIGADOS ATÉ O DIA 15 DO MÊS 05 - SE JÁ ESTIVEREM CIENTES DO DESLIGAMENTO (OK) EXCLUIR DA COMPRA - SE NÃO TIVER O OK COMPRAR INTEGRAL.
+
+4- Número de dias uteis trabalhados (Dias_uteis_trabalhados) = número de dias trabalhados (dias_trabalhados) entre 15/04 e 15/04 dividido por 30 vezes total_dias_úteis_sindicato.
+
+4- Dedução proporcional de férias dias_uteis_trabalhados menos (dias de férias dividido por 30 vezes total_dias_úteis_sindicato).
+
+5- Valor total de Vale Refeição (VR) a ser concedido para cada colaborador, de acordo com o valor de cada sindicato que o profissional está vinculado, gerando o cálculo, correto e vigente.
+
+6- Entrega final: Geração de uma planilha final para envio à operadora, contendo o valor de VR a ser concedido e valor a ser pago pela empresa e profissional, de acordo com Modelo da planilha aba “VR Mensal 05.2025”.
+Considerar custo para empresa 80% do valor pago e 20% a ser descontado do profissional.
